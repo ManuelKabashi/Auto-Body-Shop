@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezervo Termin | Auto-Body Shop</title>
+  <meta name="description" content="Caktoni termin online për vlerësimin ose riparimin e veturës suaj në Auto-Body Shop Prishtinë.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">AUTO-BODY <span>SHOP</span></a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Hap menynë">&#9776;</button>
+      <nav aria-label="Navigimi kryesor">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="sherbimet.html">Shërbimet</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="terminet.html" class="active">Rezervo Termin</a></li>
+          <li><a href="kontakti.html">Rreth Nesh & Kontakti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Rezervo Termin Online</h1>
+        <p>Plotësoni formularin më poshtë për të caktuar terminin tuaj. Servisi punon nga e Hëna deri të Shtunën.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="mesazhiTerminit" class="message-box"></div>
+
+        <div class="box">
+          <form id="formaTerminit" novalidate>
+            <fieldset>
+              <legend>Të dhënat e klientit</legend>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="emri">Emri dhe Mbiemri *</label>
+                  <input type="text" id="emri" class="form-control" placeholder="p.sh. Arben Krasniqi">
+                  <span class="error-text" id="errEmri"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Adresa *</label>
+                  <input type="email" id="email" class="form-control" placeholder="p.sh. arben@email.com">
+                  <span class="error-text" id="errEmail"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="telefoni">Numri i Telefonit *</label>
+                  <input type="tel" id="telefoni" class="form-control" placeholder="+383 44 123 456">
+                  <span class="error-text" id="errTelefoni"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="targa">Targa e Veturës (KS) *</label>
+                  <input type="text" id="targa" class="form-control" placeholder="p.sh. 01-456-AB">
+                  <span class="error-text" id="errTarga"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Detajet e veturës dhe terminit</legend>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="modeli">Marka dhe Modeli *</label>
+                  <input type="text" id="modeli" class="form-control" placeholder="p.sh. VW Golf 7">
+                  <span class="error-text" id="errModeli"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="sherbimi">Shërbimi i Kërkuar *</label>
+                  <select id="sherbimi" class="form-control">
+                    <option value="">-- Zgjidhni shërbimin --</option>
+                    <option value="Riparim Karrocerie">Riparim Karrocerie</option>
+                    <option value="Lyerje në Kabinë">Lyerje në Kabinë</option>
+                    <option value="Eliminim Breshëri (PDR)">Eliminim Breshëri (PDR)</option>
+                    <option value="Polim & Qeramikë">Polim &amp; Qeramikë</option>
+                    <option value="Vlerësim për Sigurim">Vlerësim për Sigurim</option>
+                  </select>
+                  <span class="error-text" id="errSherbimi"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="dataTerminit">Data e Preferuar (Hënë - Shtunë) *</label>
+                  <input type="date" id="dataTerminit" class="form-control">
+                  <span class="error-text" id="errData"></span>
+                </div>
+
+                <div class="form-group full">
+                  <label for="pershkrimi">Përshkrimi i Dëmtimit *</label>
+                  <textarea id="pershkrimi" rows="4" class="form-control" placeholder="Shkruani shkurt çfarë dëmtimi ka vetura..."></textarea>
+                  <span class="error-text" id="errPershkrimi"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="btn-group">
+              <button type="submit" id="ruajTerminBtn" class="btn btn-primary">Dërgo Rezervimin</button>
+              <button type="reset" class="btn btn-outline">Pastro Formularin</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela e Termineve të Rezervuara -->
+    <section class="section section-white">
+      <div class="container">
+        <h2 style="margin-bottom:16px;">Terminet e Regjistruara (<span id="numriTermineve">0</span>)</h2>
+        <div class="table-responsive">
+          <table>
+            <caption>Lista e termineve të rezervuara në këtë sesion</caption>
+            <thead>
+              <tr>
+                <th>Kodi</th>
+                <th>Klienti</th>
+                <th>Vetura &amp; Targa</th>
+                <th>Shërbimi</th>
+                <th>Data</th>
+                <th>Veprimi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaTermineve"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Auto-Body Shop</h3>
+          <p>Servis i specializuar për riparimin e karrocerisë, lyerjen termike, eliminimin e breshërit (PDR) dhe polimin e veturave në Prishtinë.</p>
+        </div>
+
+        <div>
+          <h3>Lidhje të Shpejta</h3>
+          <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="sherbimet.html">Shërbimet &amp; Çmimet</a></li>
+            <li><a href="galeria.html">Galeria Para &amp; Pas</a></li>
+            <li><a href="terminet.html">Rezervo Termin</a></li>
+            <li><a href="kontakti.html">Rreth Nesh &amp; Kontakti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Kontakt</h3>
+          <p>Adresa: Zona Industriale, Prishtinë</p>
+          <p>Tel: +383 44 123 456</p>
+          <p>Email: info@autobodyshop-ks.com</p>
+          <p>Orari: Hënë - Shtunë, 08:00 - 18:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="vitiAktual">2026</span> Auto-Body Shop | Projekti Grupor — Grupi 46 (FIEK, UP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" title="Kthehu lart">&uarr;</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/terminet.js"></script>
+</body>
+</html>
