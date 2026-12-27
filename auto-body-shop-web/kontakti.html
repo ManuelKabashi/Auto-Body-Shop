@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rreth Nesh &amp; Kontakti | Auto-Body Shop</title>
+  <meta name="description" content="Informata rreth Auto-Body Shop, anëtarët e Grupit 46, pyetjet e shpeshta (FAQ), orari i punës dhe kontakti.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">AUTO-BODY <span>SHOP</span></a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Hap menynë">&#9776;</button>
+      <nav aria-label="Navigimi kryesor">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="sherbimet.html">Shërbimet</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="terminet.html">Rezervo Termin</a></li>
+          <li><a href="kontakti.html" class="active">Rreth Nesh & Kontakti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Rreth Nesh &amp; Kontakti</h1>
+        <p>Njihuni me punën tonë, ekipin e projektit (Grupi 46) dhe na kontaktoni për çdo pyetje.</p>
+      </div>
+    </section>
+
+    <!-- Rreth Servisit -->
+    <section class="section">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <h2 style="margin-bottom:12px;">Rreth Auto-Body Shop</h2>
+          <p style="margin-bottom:12px; color:#444444;">
+            Auto-Body Shop është qendër për riparimin e karrocerisë dhe lyerjen e veturave në Prishtinë.
+            Përdorim pajisje moderne për drejtim, kabinë termike për pjekjen e bojës dhe bojëra me bazë uji.
+          </p>
+          <p style="margin-bottom:14px; color:#444444;">
+            Ky ueb-sajt është realizuar si projekt grupor nga <strong>Grupi 46</strong> në lëndën
+            <em>Programimi në Ueb nga Ana e Klientit</em> (FIEK, Universiteti i Prishtinës).
+          </p>
+          <ul style="padding-left:20px; color:#444444;">
+            <li>Manuel Kabashi — Team Lead (HTML/CSS &amp; GitHub)</li>
+            <li>Andit Avdijaj — Shërbimet, Kalkulatori &amp; Responsive</li>
+            <li>Enis Muslija — Galeria, jQuery &amp; Terminet</li>
+            <li>Usame Biljibani — Rreth Nesh, Kontakti &amp; React</li>
+          </ul>
+        </div>
+
+        <figure class="box" style="padding:10px;">
+          <img src="images/servisi.jpg" alt="Qendra e riparimit Auto-Body Shop në Zonën Industriale Prishtinë">
+          <figcaption style="text-align:center; font-size:13px; color:#555555; margin-top:8px;">
+            Zona Industriale, Magjistralja Prishtinë - Fushë Kosovë
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Pyetjet e Shpeshta (jQuery slideToggle) & Orari -->
+    <section class="section section-white">
+      <div class="container grid-2">
+        <div>
+          <h2 style="margin-bottom:16px;">Pyetjet e Shpeshta (FAQ)</h2>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Sa kohë zgjat lyerja e një paneli?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Lyerja e një paneli (p.sh. derë ose parakolp) zakonisht zgjat 1 deri në 2 ditë pune, duke përfshirë tharjen në kabinë termike.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>A punoni me kompanitë e sigurimeve?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Po, përgatisim vlerësimin e dëmit dhe faturën për të gjitha kompanitë e sigurimeve në Kosovë (Kasko dhe TPL).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Kur përdoret metoda PDR (pa lyerje)?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Metoda PDR përdoret për dëmtime nga breshëri ose goditje të lehta parkimi ku boja e fabrikës nuk është gërvishtur apo çarë.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>A ofroni garanci për ngjyrën?</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Po, çdo lyerje në kabinë termike ka garanci deri në 5 vjet kundër zbehjes ose qërimit të llakut.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="box">
+          <h2 style="margin-bottom:10px;">Orari i Punës</h2>
+          <p id="orariSot" style="margin-bottom:12px; font-weight:bold;"></p>
+          <div class="table-responsive">
+            <table style="min-width:100%;">
+              <thead>
+                <tr>
+                  <th>Dita</th>
+                  <th>Orari</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-dita="1"><td>E Hënë</td><td>08:00 - 18:00</td></tr>
+                <tr data-dita="2"><td>E Martë</td><td>08:00 - 18:00</td></tr>
+                <tr data-dita="3"><td>E Mërkurë</td><td>08:00 - 18:00</td></tr>
+                <tr data-dita="4"><td>E Enjte</td><td>08:00 - 18:00</td></tr>
+                <tr data-dita="5"><td>E Premte</td><td>08:00 - 18:00</td></tr>
+                <tr data-dita="6"><td>E Shtunë</td><td>09:00 - 15:00</td></tr>
+                <tr data-dita="0"><td>E Diel</td><td>Mbyllur</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Formulari i Kontaktit -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Na Dërgoni një Mesazh</h2>
+        </div>
+
+        <div class="box" style="max-width:740px; margin:0 auto;">
+          <div id="mesazhiKontaktit" class="message-box"></div>
+          <form id="formaKontaktit" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="kEmri">Emri Juaj *</label>
+                <input type="text" id="kEmri" class="form-control" placeholder="Emri dhe Mbiemri">
+                <span class="error-text" id="errKEmri"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="kEmail">Email Adresa *</label>
+                <input type="email" id="kEmail" class="form-control" placeholder="emri@email.com">
+                <span class="error-text" id="errKEmail"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="kTema">Tema *</label>
+                <input type="text" id="kTema" class="form-control" placeholder="p.sh. Pyetje për çmimin e lyerjes">
+                <span class="error-text" id="errKTema"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="kMesazhi">Mesazhi *</label>
+                <textarea id="kMesazhi" rows="4" class="form-control" placeholder="Shkruani mesazhin tuaj..."></textarea>
+                <span class="error-text" id="errKMesazhi"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:14px;">Dërgo Mesazhin</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Auto-Body Shop</h3>
+          <p>Servis i specializuar për riparimin e karrocerisë, lyerjen termike, eliminimin e breshërit (PDR) dhe polimin e veturave në Prishtinë.</p>
+        </div>
+
+        <div>
+          <h3>Lidhje të Shpejta</h3>
+          <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="sherbimet.html">Shërbimet &amp; Çmimet</a></li>
+            <li><a href="galeria.html">Galeria Para &amp; Pas</a></li>
+            <li><a href="terminet.html">Rezervo Termin</a></li>
+            <li><a href="kontakti.html">Rreth Nesh &amp; Kontakti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Kontakt</h3>
+          <p>Adresa: Zona Industriale, Prishtinë</p>
+          <p>Tel: +383 44 123 456</p>
+          <p>Email: info@autobodyshop-ks.com</p>
+          <p>Orari: Hënë - Shtunë, 08:00 - 18:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="vitiAktual">2026</span> Auto-Body Shop | Projekti Grupor — Grupi 46 (FIEK, UP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" title="Kthehu lart">&uarr;</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/kontakti.js"></script>
+</body>
+</html>
