@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shërbimet &amp; Çmimet | Auto-Body Shop</title>
+  <meta name="description" content="Shfletoni listën e shërbimeve të Auto-Body Shop, çmimoren dhe kalkulatorin online për vlerësimin e kostos.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">AUTO-BODY <span>SHOP</span></a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Hap menynë">&#9776;</button>
+      <nav aria-label="Navigimi kryesor">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="sherbimet.html" class="active">Shërbimet</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="terminet.html">Rezervo Termin</a></li>
+          <li><a href="kontakti.html">Rreth Nesh & Kontakti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Shërbimet, Çmimorja dhe Kalkulatori</h1>
+        <p>Filtroni shërbimet sipas kategorisë, shikoni tabelën e çmimeve dhe llogaritni koston e përafërt.</p>
+      </div>
+    </section>
+
+    <!-- Katalogu me filtra (JS filter & map) -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-buttons" id="kategoriaBtns">
+            <button type="button" class="filter-btn active" data-kategoria="te-gjitha">Të gjitha</button>
+            <button type="button" class="filter-btn" data-kategoria="karroceri">Karroceri</button>
+            <button type="button" class="filter-btn" data-kategoria="lyerje">Lyerje</button>
+            <button type="button" class="filter-btn" data-kategoria="pdr">PDR / Breshër</button>
+            <button type="button" class="filter-btn" data-kategoria="detailing">Polim &amp; Qeramikë</button>
+          </div>
+
+          <div>
+            <label for="kerkoSherbim" style="font-size:14px; margin-right:6px;">Kërko:</label>
+            <input type="text" id="kerkoSherbim" class="search-box" placeholder="p.sh. parakolp, lyerje...">
+          </div>
+        </div>
+
+        <p id="numriSherbimeve" style="margin-bottom:16px; color:#555555; font-size:14px;"></p>
+        <div class="grid-4" id="listaSherbimeve"></div>
+      </div>
+    </section>
+
+    <!-- Kalkulatori i Kostos (JS reduce, callback, setTimeout) -->
+    <section class="section section-white" id="kalkulatori">
+      <div class="container">
+        <div class="section-title">
+          <h2>Kalkulatori i Kostos së Riparimit</h2>
+          <p>Zgjidhni shërbimet dhe tipin e veturës për të parë çmimin e përafërt.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="box">
+            <h3>1. Zgjidhni Shërbimet</h3>
+            <div class="checkbox-grid" id="opsionetKalkulatorit"></div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tipiVetures">Tipi i Veturës</label>
+                <select id="tipiVetures" class="form-control">
+                  <option value="1">Sedan / Hatchback (Standard)</option>
+                  <option value="1.15">SUV / Xhip (+15%)</option>
+                  <option value="1.25">Furgon / Veturë e madhe (+25%)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="llojiBojes">Lloji i Bojës</label>
+                <select id="llojiBojes" class="form-control">
+                  <option value="0">Standarde / Pa lyerje (+0 &euro;)</option>
+                  <option value="35">Metalike (+35 &euro;)</option>
+                  <option value="70">Perla / Speciale (+70 &euro;)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <aside class="box">
+            <h3>2. Përmbledhja</h3>
+            <div style="margin-top:12px;">
+              <div class="summary-line">
+                <span>Shërbime të zgjedhura:</span>
+                <strong id="sherbimeZgjedhura">0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Çmimi bazë:</span>
+                <span id="cmimiBaze">0 &euro;</span>
+              </div>
+              <div class="summary-line">
+                <span>Shtesa (veturë &amp; bojë):</span>
+                <span id="shtesaTotal">0 &euro;</span>
+              </div>
+              <div class="summary-line">
+                <span>Zbritja (3+ shërbime -10%):</span>
+                <span id="zbritjaTotal" style="color:#27ae60;">0 &euro;</span>
+              </div>
+              <div class="summary-line">
+                <span>Kohëzgjatja e përafërt:</span>
+                <span id="ditePunes">0 ditë</span>
+              </div>
+              <div class="summary-total">
+                <span>Totali:</span>
+                <span id="totaliFinal">0 &euro;</span>
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-top:18px;">
+              <button type="button" id="pastroKalkBtn" class="btn btn-outline">Pastro</button>
+              <a href="terminet.html" class="btn btn-primary">Rezervo Termin</a>
+            </div>
+            <p id="mesazhiKalk" style="margin-top:12px; font-size:14px; color:#27ae60; min-height:20px;"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabela e Çmimeve -->
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Tabela e Çmimeve Referuese</h2>
+          <p>Çmimet bazë për secilin shërbim të ofruar në servisin tonë.</p>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <caption>Çmimorja standarde e Auto-Body Shop (2026)</caption>
+            <thead>
+              <tr>
+                <th>Kodi</th>
+                <th>Shërbimi</th>
+                <th>Kategoria</th>
+                <th>Afati</th>
+                <th>Garancia</th>
+                <th>Çmimi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaCmimeveBody"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">Mesatarja e çmimeve të shërbimeve</td>
+                <td id="cmimiMesatar">0 &euro;</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Auto-Body Shop</h3>
+          <p>Servis i specializuar për riparimin e karrocerisë, lyerjen termike, eliminimin e breshërit (PDR) dhe polimin e veturave në Prishtinë.</p>
+        </div>
+
+        <div>
+          <h3>Lidhje të Shpejta</h3>
+          <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="sherbimet.html">Shërbimet &amp; Çmimet</a></li>
+            <li><a href="galeria.html">Galeria Para &amp; Pas</a></li>
+            <li><a href="terminet.html">Rezervo Termin</a></li>
+            <li><a href="kontakti.html">Rreth Nesh &amp; Kontakti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Kontakt</h3>
+          <p>Adresa: Zona Industriale, Prishtinë</p>
+          <p>Tel: +383 44 123 456</p>
+          <p>Email: info@autobodyshop-ks.com</p>
+          <p>Orari: Hënë - Shtunë, 08:00 - 18:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="vitiAktual">2026</span> Auto-Body Shop | Projekti Grupor — Grupi 46 (FIEK, UP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" title="Kthehu lart">&uarr;</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/sherbimet.js"></script>
+</body>
+</html>
