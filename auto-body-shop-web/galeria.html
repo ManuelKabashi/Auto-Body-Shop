@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria Para &amp; Pas | Auto-Body Shop</title>
+  <meta name="description" content="Shikoni punimet e kryera në Auto-Body Shop me krahasim Para dhe Pas riparimit.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">AUTO-BODY <span>SHOP</span></a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Hap menynë">&#9776;</button>
+      <nav aria-label="Navigimi kryesor">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="sherbimet.html">Shërbimet</a></li>
+          <li><a href="galeria.html" class="active">Galeria</a></li>
+          <li><a href="terminet.html">Rezervo Termin</a></li>
+          <li><a href="kontakti.html">Rreth Nesh & Kontakti</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Galeria e Punimeve (Para &amp; Pas)</h1>
+        <p>Klikoni butonin <strong>Shiko Para / Pas</strong> te secili projekt ose hapni pamjen e zmadhuar për krahasim.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-buttons" id="galeriaFiltrat">
+            <button type="button" class="filter-btn active" data-filter="te-gjitha">Të gjitha</button>
+            <button type="button" class="filter-btn" data-filter="karroceri">Karroceri</button>
+            <button type="button" class="filter-btn" data-filter="lyerje">Lyerje</button>
+            <button type="button" class="filter-btn" data-filter="pdr">PDR / Breshër</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="galeriaGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dritarja Modal për krahasim Para dhe Pas (jQuery fadeIn / fadeOut) -->
+    <div class="modal-bg" id="fotoModal">
+      <div class="modal-content">
+        <button type="button" class="modal-close" id="mbyllModal" aria-label="Mbyll">&times;</button>
+        <h2 id="modalTitulli" style="margin-bottom:8px;">Titulli</h2>
+        <p id="modalPershkrimi" style="color:#555555; margin-bottom:16px;"></p>
+
+        <div class="grid-2">
+          <figure>
+            <img id="modalPara" src="images/para1.jpg" alt="Vetura para riparimit">
+            <figcaption style="text-align:center; margin-top:6px; font-weight:bold; color:#c0392b;">PARA RIPARIMIT</figcaption>
+          </figure>
+          <figure>
+            <img id="modalPas" src="images/pas1.jpg" alt="Vetura pas riparimit">
+            <figcaption style="text-align:center; margin-top:6px; font-weight:bold; color:#27ae60;">PAS RIPARIMIT</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Auto-Body Shop</h3>
+          <p>Servis i specializuar për riparimin e karrocerisë, lyerjen termike, eliminimin e breshërit (PDR) dhe polimin e veturave në Prishtinë.</p>
+        </div>
+
+        <div>
+          <h3>Lidhje të Shpejta</h3>
+          <ul>
+            <li><a href="index.html">Ballina</a></li>
+            <li><a href="sherbimet.html">Shërbimet &amp; Çmimet</a></li>
+            <li><a href="galeria.html">Galeria Para &amp; Pas</a></li>
+            <li><a href="terminet.html">Rezervo Termin</a></li>
+            <li><a href="kontakti.html">Rreth Nesh &amp; Kontakti</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Kontakt</h3>
+          <p>Adresa: Zona Industriale, Prishtinë</p>
+          <p>Tel: +383 44 123 456</p>
+          <p>Email: info@autobodyshop-ks.com</p>
+          <p>Orari: Hënë - Shtunë, 08:00 - 18:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="vitiAktual">2026</span> Auto-Body Shop | Projekti Grupor — Grupi 46 (FIEK, UP)</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" title="Kthehu lart">&uarr;</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/galeria.js"></script>
+</body>
+</html>
